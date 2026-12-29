@@ -1,0 +1,180 @@
+/* ==========================================================================
+   LOGIN / REGISTER DOUBLE SLIDER + HIGH-CONTRAST DOT GRID SPOTLIGHT
+   ========================================================================== */
+
+@keyframes loginCardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-login-card {
+  animation: loginCardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Outer page subtle dot grid */
+.login-page-dots-teal {
+  background-image: radial-gradient(rgba(13, 148, 136, 0.2) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 100%);
+}
+
+.login-page-dots-blue {
+  background-image: radial-gradient(rgba(2, 132, 199, 0.2) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 100%);
+}
+
+/* High-contrast dot grid inside the sliding overlay panel */
+.overlay-dots-teal {
+  background-image: radial-gradient(rgba(167, 243, 208, 0.42) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 48%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 86% at 50% 48%, #000 45%, transparent 100%);
+}
+
+.overlay-dots-teal-spotlight {
+  background-image: radial-gradient(rgba(209, 250, 229, 0.78) 1.8px, transparent 1.8px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(190px circle at var(--ox, 50%) var(--oy, 50%), #000 0%, transparent 100%);
+  mask-image: radial-gradient(190px circle at var(--ox, 50%) var(--oy, 50%), #000 0%, transparent 100%);
+}
+
+.overlay-dots-blue {
+  background-image: radial-gradient(rgba(186, 230, 253, 0.42) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 48%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 86% at 50% 48%, #000 45%, transparent 100%);
+}
+
+.overlay-dots-blue-spotlight {
+  background-image: radial-gradient(rgba(224, 242, 254, 0.78) 1.8px, transparent 1.8px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(190px circle at var(--ox, 50%) var(--oy, 50%), #000 0%, transparent 100%);
+  mask-image: radial-gradient(190px circle at var(--ox, 50%) var(--oy, 50%), #000 0%, transparent 100%);
+}
+
+/* ==========================================================================
+   DOUBLE SLIDER MECHANICS (Desktop md+ — mirrors reference video)
+   ========================================================================== */
+
+.auth-slider-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-form-panel {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  transition:
+    transform 0.68s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.55s ease;
+}
+
+.auth-signin-panel {
+  left: 0;
+  z-index: 2;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.auth-slider-container.is-register .auth-signin-panel {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.auth-register-panel {
+  left: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0);
+}
+
+.auth-slider-container.is-register .auth-register-panel {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+  pointer-events: auto;
+  animation: authShowRegister 0.68s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes authShowRegister {
+  0%, 49.99% {
+    opacity: 0;
+    z-index: 1;
+  }
+  50%, 100% {
+    opacity: 1;
+    z-index: 5;
+  }
+}
+
+.auth-overlay-wrapper {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 40;
+  transition: transform 0.68s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.auth-slider-container.is-register .auth-overlay-wrapper {
+  transform: translateX(-100%);
+}
+
+.auth-overlay-track {
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform 0.68s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.auth-slider-container.is-register .auth-overlay-track {
+  transform: translateX(50%);
+}
+
+.auth-overlay-panel {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.68s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.auth-overlay-left {
+  left: 0;
+  transform: translateX(-20%);
+}
+
+.auth-slider-container.is-register .auth-overlay-left {
+  transform: translateX(0);
+}
+
+.auth-overlay-right {
+  right: 0;
+  transform: translateX(0);
+}
+
+.auth-slider-container.is-register .auth-overlay-right {
+  transform: translateX(20%);
+}

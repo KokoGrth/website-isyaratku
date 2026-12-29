@@ -1,0 +1,376 @@
+/* ==========================================================================
+   ISYARATKU GLASSY DASHBOARD V2 + INTERACTIVE CURSOR SPOTLIGHT
+   - Pure SIBI Blue & Pure BISINDO Teal (Zero competing warm secondary colors)
+   - Light, airy frosted glass for Top Bar, Left Icon Sidebar, Bottom Low Bar,
+     Stage, and Content Cards (matching Glassy Dashboard V2)
+   - Bright path-tinted dot-grid + ambient glows + interactive cursor spotlight
+   ========================================================================== */
+
+.theme-sibi {
+  /* Semantic Shadcn Tokens — Pure Bright Sky/Ocean Blue Glass */
+  --background: #e7f2fd;
+  --foreground: #0f243d;
+  --card: rgba(255, 255, 255, 0.8);
+  --card-foreground: #0f243d;
+  --popover: rgba(255, 255, 255, 0.96);
+  --popover-foreground: #0f243d;
+  --primary: #0284c7;
+  --primary-foreground: #ffffff;
+  --secondary: #e0f2fe;
+  --secondary-foreground: #0369a1;
+  --muted: rgba(224, 240, 254, 0.78);
+  --muted-foreground: #46617e;
+  --accent: rgba(224, 242, 254, 0.88);
+  --accent-foreground: #0c4a6e;
+  --border: rgba(2, 132, 199, 0.15);
+  --input: rgba(2, 132, 199, 0.22);
+  --ring: #0284c7;
+
+  /* Canvas & Light Frosted Glass Tiers */
+  --shell-bg: #e7f2fd;
+  --shell-bar-bg: rgba(255, 255, 255, 0.76);
+  --shell-bar-border: rgba(255, 255, 255, 0.94);
+  --shell-bar-shadow: rgba(2, 132, 199, 0.12);
+  --shell-dock-text: #355475;
+  --shell-dock-hover: rgba(2, 132, 199, 0.1);
+  --shell-stage-bg: rgba(255, 255, 255, 0.44);
+  --shell-stage-border: rgba(255, 255, 255, 0.86);
+  --shell-card-bg: rgba(255, 255, 255, 0.82);
+  --shell-card-border: rgba(255, 255, 255, 0.94);
+  --shell-inset: rgba(232, 244, 254, 0.82);
+  --shell-inset-border: rgba(2, 132, 199, 0.14);
+
+  /* Dot Grid & Cursor Spotlight */
+  --dot-base: rgba(2, 132, 199, 0.24);
+  --dot-spot: rgba(2, 132, 199, 0.62);
+  --spot-glow-inner: rgba(56, 189, 248, 0.24);
+  --spot-glow-mid: rgba(2, 132, 199, 0.1);
+
+  /* Unified Pure SIBI Primary Accent */
+  --contra-solid: #0284c7;
+  --contra-hover: #0369a1;
+  --contra-bright: #0ea5e9;
+  --contra-soft: rgba(224, 242, 254, 0.9);
+  --contra-border: rgba(2, 132, 199, 0.24);
+  --contra-ink: #0369a1;
+  --contra-on-solid: #ffffff;
+  --contra-dock-ink: #ffffff;
+}
+
+.theme-bisindo {
+  /* Semantic Shadcn Tokens — Pure Bright Mint/Teal Glass */
+  --background: #e5f6f2;
+  --foreground: #0e2a26;
+  --card: rgba(255, 255, 255, 0.8);
+  --card-foreground: #0e2a26;
+  --popover: rgba(255, 255, 255, 0.96);
+  --popover-foreground: #0e2a26;
+  --primary: #0d9488;
+  --primary-foreground: #ffffff;
+  --secondary: #ccfbf1;
+  --secondary-foreground: #0f766e;
+  --muted: rgba(217, 244, 238, 0.78);
+  --muted-foreground: #3c655f;
+  --accent: rgba(204, 251, 241, 0.88);
+  --accent-foreground: #115e59;
+  --border: rgba(13, 148, 136, 0.15);
+  --input: rgba(13, 148, 136, 0.22);
+  --ring: #0d9488;
+
+  /* Canvas & Light Frosted Glass Tiers */
+  --shell-bg: #e5f6f2;
+  --shell-bar-bg: rgba(255, 255, 255, 0.76);
+  --shell-bar-border: rgba(255, 255, 255, 0.94);
+  --shell-bar-shadow: rgba(13, 148, 136, 0.12);
+  --shell-dock-text: #2d5953;
+  --shell-dock-hover: rgba(13, 148, 136, 0.1);
+  --shell-stage-bg: rgba(255, 255, 255, 0.44);
+  --shell-stage-border: rgba(255, 255, 255, 0.86);
+  --shell-card-bg: rgba(255, 255, 255, 0.82);
+  --shell-card-border: rgba(255, 255, 255, 0.94);
+  --shell-inset: rgba(226, 247, 242, 0.82);
+  --shell-inset-border: rgba(13, 148, 136, 0.14);
+
+  /* Dot Grid & Cursor Spotlight */
+  --dot-base: rgba(13, 148, 136, 0.24);
+  --dot-spot: rgba(13, 148, 136, 0.62);
+  --spot-glow-inner: rgba(45, 212, 191, 0.24);
+  --spot-glow-mid: rgba(13, 148, 136, 0.1);
+
+  /* Unified Pure BISINDO Primary Accent */
+  --contra-solid: #0d9488;
+  --contra-hover: #0f766e;
+  --contra-bright: #14b8a6;
+  --contra-soft: rgba(204, 251, 241, 0.88);
+  --contra-border: rgba(13, 148, 136, 0.24);
+  --contra-ink: #0f766e;
+  --contra-on-solid: #ffffff;
+  --contra-dock-ink: #ffffff;
+}
+
+/* Optional High-Contrast Dark Mode for SIBI & BISINDO (toggled from Profil > Aksesibilitas & Tampilan) */
+.theme-sibi.isyarat-dark {
+  --background: #091727;
+  --foreground: #f1f5f9;
+  --card: rgba(15, 34, 56, 0.88);
+  --card-foreground: #f1f5f9;
+  --popover: rgba(15, 34, 56, 0.98);
+  --popover-foreground: #f1f5f9;
+  --primary: #38bdf8;
+  --primary-foreground: #072034;
+  --secondary: rgba(14, 165, 233, 0.16);
+  --secondary-foreground: #7dd3fc;
+  --muted: rgba(20, 44, 72, 0.82);
+  --muted-foreground: #94aec9;
+  --accent: rgba(56, 189, 248, 0.18);
+  --accent-foreground: #e0f2fe;
+  --border: rgba(125, 211, 252, 0.18);
+  --input: rgba(125, 211, 252, 0.24);
+  --ring: #38bdf8;
+
+  --shell-bg: #091727;
+  --shell-bar-bg: rgba(13, 30, 50, 0.82);
+  --shell-bar-border: rgba(125, 211, 252, 0.14);
+  --shell-bar-shadow: rgba(2, 12, 27, 0.45);
+  --shell-dock-text: #a5bfd8;
+  --shell-dock-hover: rgba(56, 189, 248, 0.16);
+  --shell-stage-bg: rgba(11, 25, 43, 0.62);
+  --shell-stage-border: rgba(125, 211, 252, 0.12);
+  --shell-card-bg: rgba(15, 34, 56, 0.88);
+  --shell-card-border: rgba(125, 211, 252, 0.14);
+  --shell-inset: rgba(11, 26, 44, 0.85);
+  --shell-inset-border: rgba(125, 211, 252, 0.16);
+
+  --dot-base: rgba(56, 189, 248, 0.22);
+  --dot-spot: rgba(125, 211, 252, 0.65);
+  --spot-glow-inner: rgba(56, 189, 248, 0.2);
+  --spot-glow-mid: rgba(2, 132, 199, 0.1);
+
+  --contra-solid: #0284c7;
+  --contra-hover: #0ea5e9;
+  --contra-bright: #38bdf8;
+  --contra-soft: rgba(14, 165, 233, 0.18);
+  --contra-border: rgba(56, 189, 248, 0.3);
+  --contra-ink: #7dd3fc;
+}
+
+.theme-bisindo.isyarat-dark {
+  --background: #071d1a;
+  --foreground: #f0fdfa;
+  --card: rgba(12, 40, 36, 0.88);
+  --card-foreground: #f0fdfa;
+  --popover: rgba(12, 40, 36, 0.98);
+  --popover-foreground: #f0fdfa;
+  --primary: #2dd4bf;
+  --primary-foreground: #052521;
+  --secondary: rgba(20, 184, 166, 0.16);
+  --secondary-foreground: #5eead4;
+  --muted: rgba(16, 52, 47, 0.82);
+  --muted-foreground: #94bbb5;
+  --accent: rgba(45, 212, 191, 0.18);
+  --accent-foreground: #ccfbf1;
+  --border: rgba(94, 234, 212, 0.18);
+  --input: rgba(94, 234, 212, 0.24);
+  --ring: #2dd4bf;
+
+  --shell-bg: #071d1a;
+  --shell-bar-bg: rgba(10, 34, 31, 0.84);
+  --shell-bar-border: rgba(94, 234, 212, 0.14);
+  --shell-bar-shadow: rgba(2, 16, 14, 0.45);
+  --shell-dock-text: #9ec4be;
+  --shell-dock-hover: rgba(45, 212, 191, 0.16);
+  --shell-stage-bg: rgba(9, 29, 26, 0.64);
+  --shell-stage-border: rgba(94, 234, 212, 0.12);
+  --shell-card-bg: rgba(12, 40, 36, 0.88);
+  --shell-card-border: rgba(94, 234, 212, 0.14);
+  --shell-inset: rgba(8, 28, 25, 0.86);
+  --shell-inset-border: rgba(94, 234, 212, 0.16);
+
+  --dot-base: rgba(45, 212, 191, 0.22);
+  --dot-spot: rgba(94, 234, 212, 0.65);
+  --spot-glow-inner: rgba(45, 212, 191, 0.2);
+  --spot-glow-mid: rgba(13, 148, 136, 0.1);
+
+  --contra-solid: #0d9488;
+  --contra-hover: #14b8a6;
+  --contra-bright: #2dd4bf;
+  --contra-soft: rgba(20, 184, 166, 0.18);
+  --contra-border: rgba(45, 212, 191, 0.3);
+  --contra-ink: #5eead4;
+}
+
+.isyarat-dark .skeuo-topbar-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border);
+}
+
+.isyarat-dark .isyarat-card-lift:hover {
+  background: var(--shell-card-bg);
+}
+
+/* ==========================================================================
+   INTERACTIVE DOT GRID & CURSOR SPOTLIGHT
+   ========================================================================== */
+
+.dash-dot-grid {
+  background-image: radial-gradient(var(--dot-base) 1.35px, transparent 1.35px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 42%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 42%, transparent 100%);
+}
+
+.dash-dot-grid-spotlight {
+  background-image: radial-gradient(var(--dot-spot) 1.75px, transparent 1.75px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 35%), #000 0%, transparent 100%);
+  mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 35%), #000 0%, transparent 100%);
+}
+
+/* ==========================================================================
+   LIGHT FROSTED GLASS SURFACES (Top Bar, Left Dock, Low Bar, Stage, Cards)
+   ========================================================================== */
+
+.skeuo-topbar {
+  background: var(--shell-bar-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: none;
+  box-shadow: 0 8px 24px var(--shell-bar-shadow);
+}
+
+/* Light Frosted Glass Left Sidebar Dock & Bottom Long Low Bar (Not Dark!) */
+.skeuo-dock {
+  background: var(--shell-bar-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: none;
+  box-shadow:
+    0 12px 30px var(--shell-bar-shadow),
+    0 2px 8px rgba(15, 35, 60, 0.06);
+}
+
+.skeuo-stage {
+  background: var(--shell-stage-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: none;
+  box-shadow: 0 14px 40px var(--shell-bar-shadow);
+}
+
+.skeuo-card {
+  background: var(--shell-card-bg);
+  border: none;
+  color: var(--foreground);
+  box-shadow: 0 6px 20px rgba(15, 35, 60, 0.055);
+}
+
+.skeuo-topbar-pill {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+}
+
+.skeuo-inset {
+  background: var(--shell-inset);
+  border: 1px solid var(--shell-inset-border);
+}
+
+.skeuo-warm-inset {
+  background: var(--contra-soft);
+  border: 1px solid var(--contra-border);
+}
+
+/* Active Dock & Low Bar Highlight in Pure Path Brand Color */
+.skeuo-dock-active {
+  background: linear-gradient(180deg, var(--contra-bright) 0%, var(--contra-solid) 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 14px var(--shell-bar-shadow);
+}
+
+.isyarat-card-lift {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.isyarat-card-lift:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 26px var(--shell-bar-shadow);
+}
+
+/* Smooth staggered card-by-card entrance (Glassy Dashboard V2 choreography) */
+@keyframes isyaratCardCascade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes isyaratPageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes isyaratPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Individual card stagger: backwards fill keeps cards hidden during delay
+   and releases transform on completion so hover lifts remain smooth. */
+.isyarat-card-enter {
+  --stagger: 0;
+  --stagger-step: 70ms;
+  animation: isyaratCardCascade 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--stagger) * var(--stagger-step));
+}
+
+.isyarat-page-enter {
+  animation: isyaratPageEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.isyarat-panel-enter {
+  animation: isyaratPanelEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isyarat-card-lift,
+  .isyarat-card-lift:hover,
+  .isyarat-carousel-track,
+  .isyarat-card-enter,
+  .isyarat-page-enter,
+  .isyarat-panel-enter {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,427 @@
+/* ==========================================================================
+   ISYARATKU ALFABET & ANGKA — INTERACTIVE BOOKS, 3D PAGE-TURNING SCRAPBOOK,
+   HANDWRITTEN POLAROIDS & HANGING CLOTHESLINE GALLERY
+   ========================================================================== */
+
+.font-handwriting {
+  font-family: var(--font-handwriting), "Segoe Print", "Bradley Hand", cursive;
+}
+
+/* ==========================================================================
+   1. CLOSED HARDCOVER BOOK SHELF (Reference Video 1)
+   ========================================================================== */
+.book-shelf-scene {
+  perspective: 1400px;
+}
+
+.hardcover-book {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    -6px 14px 30px rgba(15, 35, 60, 0.16),
+    4px 6px 14px rgba(15, 35, 60, 0.08);
+}
+
+.hardcover-book:hover,
+.hardcover-book:focus-visible {
+  transform: translateY(-10px) rotateY(-12deg) scale(1.03);
+  box-shadow:
+    -14px 24px 44px rgba(15, 35, 60, 0.22),
+    8px 10px 22px var(--shell-bar-shadow);
+}
+
+/* Realistic stacked cream paper edge visible on the right edge of closed book */
+.hardcover-pages-edge {
+  background: repeating-linear-gradient(
+    to right,
+    #fbf9f3 0px,
+    #fbf9f3 2px,
+    #e5dfd3 2px,
+    #e5dfd3 3px
+  );
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hardcover-book:hover .hardcover-pages-edge,
+.hardcover-book:focus-visible .hardcover-pages-edge {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   2. CINEMATIC 3D BOOK APPROACH & COVER-OPENING SEQUENCE
+   Stage 1 ("approaching"): Closed book glides closer to the viewer centered.
+   Stage 2 ("opening"): Book slides to spread center while front cover slowly
+   swings open 180deg across the spine to reveal Page 1 & Page 2 seamlessly.
+   ========================================================================== */
+.book-opening-scene {
+  perspective: 2200px;
+}
+
+@keyframes bookApproachDesktop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-25%, 36px, -220px) scale(0.72) rotateY(-18deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-25%, 0px, 0px) scale(1) rotateY(0deg);
+  }
+}
+
+@keyframes bookCenterOnOpenDesktop {
+  0% {
+    transform: translate3d(-25%, 0px, 0px) scale(1);
+  }
+  100% {
+    transform: translate3d(0%, 0px, 0px) scale(1);
+  }
+}
+
+@keyframes bookFrontCoverSwing {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: -8px 16px 34px rgba(15, 35, 60, 0.22);
+  }
+  42% {
+    box-shadow: -22px 18px 46px rgba(15, 35, 60, 0.3);
+  }
+  100% {
+    transform: rotateY(-180deg);
+    box-shadow: 6px 12px 28px rgba(15, 35, 60, 0.14);
+  }
+}
+
+.book-carrier-approaching {
+  transform-style: preserve-3d;
+  animation: bookApproachDesktop 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.book-carrier-opening {
+  transform-style: preserve-3d;
+  animation: bookCenterOnOpenDesktop 920ms cubic-bezier(0.32, 0.08, 0.22, 1) forwards;
+}
+
+.book-cover-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  z-index: 35;
+}
+
+.book-cover-leaf-opening {
+  animation: bookFrontCoverSwing 920ms cubic-bezier(0.32, 0.08, 0.22, 1) forwards;
+}
+
+/* Mobile book approach + cover open */
+@keyframes bookApproachMobile {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 32px, -160px) scale(0.76) rotateY(-14deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
+  }
+}
+
+@keyframes bookCoverOpenMobile {
+  0% {
+    opacity: 1;
+    transform: rotateY(0deg);
+  }
+  72% {
+    opacity: 1;
+    transform: rotateY(-115deg);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-150deg);
+  }
+}
+
+.mobile-book-approaching {
+  transform-style: preserve-3d;
+  animation: bookApproachMobile 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mobile-cover-leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  z-index: 30;
+}
+
+.mobile-cover-leaf-opening {
+  animation: bookCoverOpenMobile 880ms cubic-bezier(0.32, 0.08, 0.22, 1) forwards;
+}
+
+/* ==========================================================================
+   3. OPEN 2-PAGE SCRAPBOOK & REAL 3D PAGE-TURN ENGINE (Reference Video 2)
+   ========================================================================== */
+.scrapbook-stage {
+  perspective: 2200px;
+}
+
+.scrapbook-paper {
+  background-color: #fcfaf4;
+  background-image:
+    radial-gradient(rgba(15, 35, 60, 0.055) 0.9px, transparent 0.9px);
+  background-size: 18px 18px;
+}
+
+.scrapbook-spine-shadow-left {
+  background: linear-gradient(
+    to left,
+    rgba(15, 35, 60, 0.14) 0%,
+    rgba(15, 35, 60, 0.04) 38%,
+    transparent 100%
+  );
+}
+
+.scrapbook-spine-shadow-right {
+  background: linear-gradient(
+    to right,
+    rgba(15, 35, 60, 0.14) 0%,
+    rgba(15, 35, 60, 0.04) 38%,
+    transparent 100%
+  );
+}
+
+/* 3D Turning Page Leaf — Forward (Right page flips left across spine) */
+@keyframes scrapbookTurnNext {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: -4px 4px 18px rgba(15, 35, 60, 0.12);
+  }
+  45% {
+    box-shadow: -18px 12px 34px rgba(15, 35, 60, 0.24);
+  }
+  100% {
+    transform: rotateY(-180deg);
+    box-shadow: 4px 4px 16px rgba(15, 35, 60, 0.1);
+  }
+}
+
+/* 3D Turning Page Leaf — Backward (Left page flips right across spine) */
+@keyframes scrapbookTurnPrev {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: 4px 4px 18px rgba(15, 35, 60, 0.12);
+  }
+  45% {
+    box-shadow: 18px 12px 34px rgba(15, 35, 60, 0.24);
+  }
+  100% {
+    transform: rotateY(180deg);
+    box-shadow: -4px 4px 16px rgba(15, 35, 60, 0.1);
+  }
+}
+
+.scrapbook-turn-leaf {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  width: calc(50% - 12px);
+  transform-style: preserve-3d;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.scrapbook-turn-leaf-next {
+  left: 50%;
+  transform-origin: left center;
+  animation: scrapbookTurnNext 700ms cubic-bezier(0.45, 0.05, 0.22, 1) forwards;
+}
+
+.scrapbook-turn-leaf-prev {
+  right: 50%;
+  transform-origin: right center;
+  animation: scrapbookTurnPrev 700ms cubic-bezier(0.45, 0.05, 0.22, 1) forwards;
+}
+
+.scrapbook-leaf-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.scrapbook-leaf-back {
+  transform: rotateY(180deg);
+}
+
+/* Mobile single-page turn */
+@keyframes mobilePageNext {
+  0% {
+    opacity: 0.35;
+    transform: translateX(26px) rotateY(-14deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg);
+  }
+}
+
+@keyframes mobilePagePrev {
+  0% {
+    opacity: 0.35;
+    transform: translateX(-26px) rotateY(14deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg);
+  }
+}
+
+.mobile-turn-next {
+  animation: mobilePageNext 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mobile-turn-prev {
+  animation: mobilePagePrev 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   3. POLAROID PHOTO CARD & 3D IN-PLACE FLIP (Book & Hanging String)
+   ========================================================================== */
+.polaroid-scene {
+  perspective: 1200px;
+}
+
+.polaroid-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroid-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.polaroid-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #ffffff;
+  box-shadow:
+    0 10px 26px rgba(15, 35, 60, 0.13),
+    0 2px 6px rgba(15, 35, 60, 0.08);
+}
+
+.polaroid-back {
+  transform: rotateY(180deg);
+  background: #fdfcf8;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(15, 35, 60, 0.055) 23px,
+    rgba(15, 35, 60, 0.055) 24px
+  );
+}
+
+/* Semi-translucent washi tape strip holding the Polaroid onto the book page */
+.polaroid-washi-tape {
+  background: rgba(255, 255, 255, 0.62);
+  border-top: 1px solid rgba(15, 35, 60, 0.08);
+  border-bottom: 1px solid rgba(15, 35, 60, 0.08);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 4px rgba(15, 35, 60, 0.08);
+}
+
+/* ==========================================================================
+   4. HANGING CLOTHESLINE GALLERY (Reference Video 3)
+   Polaroids emerge from the open books at the top & settle swaying on strings!
+   ========================================================================== */
+@keyframes polaroidFlyToString {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--fly-dx, 0px), var(--fly-dy, -160px), 0)
+      scale(0.32)
+      rotate(var(--fly-spin, -12deg));
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(
+        calc(var(--fly-dx, 0px) * 0.35),
+        calc(var(--fly-dy, -160px) * 0.28 - 32px),
+        0
+      )
+      scale(0.84)
+      rotate(calc(var(--fly-spin, -12deg) * 0.5));
+  }
+  76% {
+    opacity: 1;
+    transform: translate3d(0, 4px, 0) scale(1.01)
+      rotate(calc(var(--rest-tilt, 0deg) + 3.5deg));
+  }
+  90% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1)
+      rotate(calc(var(--rest-tilt, 0deg) - 1.8deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(var(--rest-tilt, 0deg));
+  }
+}
+
+.hanging-polaroid-carrier {
+  transform-origin: top center;
+  transform: rotate(var(--rest-tilt, 0deg));
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hanging-polaroid-carrier.is-emerging {
+  animation: polaroidFlyToString 780ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--fly-delay, 0ms);
+}
+
+.hanging-polaroid-carrier:hover:not(.is-flipped-carrier) {
+  transform: rotate(0deg) translateY(-4px) scale(1.04);
+  z-index: 20;
+}
+
+/* When flipped open on the string, straighten & gently enlarge so handwritten back is easy to read */
+.hanging-polaroid-carrier.is-flipped-carrier {
+  transform: rotate(0deg) scale(1.16);
+  z-index: 35;
+}
+
+@media (min-width: 1024px) {
+  .lg-rope-sag {
+    margin-top: var(--rope-sag, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hardcover-book,
+  .hardcover-book:hover,
+  .hardcover-pages-edge,
+  .book-carrier-approaching,
+  .book-carrier-opening,
+  .book-cover-leaf-opening,
+  .mobile-book-approaching,
+  .mobile-cover-leaf-opening,
+  .scrapbook-turn-leaf-next,
+  .scrapbook-turn-leaf-prev,
+  .mobile-turn-next,
+  .mobile-turn-prev,
+  .polaroid-flipper,
+  .hanging-polaroid-carrier,
+  .hanging-polaroid-carrier.is-emerging {
+    animation: none !important;
+    transition: none !important;
+  }
+}

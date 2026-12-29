@@ -1,0 +1,184 @@
+/* ==========================================================================
+   ISYARATKU KAMUS — DECK CATEGORY SHOWCASE, PLAYING-CARD DEALING & 3D FLIP
+   - Reference 1 (Category cards): Tall portrait cards, hover scales/lifts
+     cleanly WITHOUT blurring sibling cards.
+   - Reference 2 (Card dealing): Cards launch from the TOP edge of the selected
+     category box and fan out cleanly onto the 6-column table.
+   - Pick-up & 3D Flip: Clicked card leaves an empty recess slot on the table,
+     lifts to viewport center, and flips 180deg to reveal word guide + video CTA.
+   ========================================================================== */
+
+/* 1. CATEGORY SHOWCASE CARDS (Hover rises & spotlights with ZERO blur on siblings) */
+.kamus-cat-card {
+  position: relative;
+  transform-origin: center bottom;
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms ease,
+    box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kamus-cat-grid:hover .kamus-cat-card:not(:hover):not(:focus-visible) {
+  transform: scale(0.965);
+  opacity: 0.88;
+}
+
+.kamus-cat-card:hover,
+.kamus-cat-card:focus-visible {
+  transform: translateY(-10px) scale(1.055);
+  opacity: 1;
+  z-index: 15;
+  box-shadow:
+    0 22px 42px var(--shell-bar-shadow),
+    0 10px 20px rgba(15, 35, 60, 0.14);
+}
+
+/* Subtle stacked playing-card lip peeking out of the top of the deck box */
+.kamus-deck-peek {
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kamus-cat-card:hover .kamus-deck-peek,
+.kamus-cat-card:focus-visible .kamus-deck-peek {
+  transform: translateY(-7px);
+}
+
+/* 2. SELECTED DECK BOX RECOIL WHEN DEALING CARDS FROM ITS TOP OPENING */
+@keyframes kamusDeckDealPulse {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(3px) scale(0.975, 0.96);
+  }
+  60% {
+    transform: translateY(-2px) scale(1.015, 1.02);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.kamus-deck-dealing {
+  animation: kamusDeckDealPulse 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 3. PLAYING-CARD DEAL FROM THE TOP OF SELECTED CATEGORY CARD ONTO THE TABLE */
+@keyframes kamusDealFromTop {
+  0% {
+    opacity: 0;
+    transform: translate3d(
+        var(--deal-dx, 0px),
+        calc(var(--deal-dy, -150px) + 26px),
+        0
+      )
+      scale(0.42)
+      rotate(0deg);
+  }
+  24% {
+    opacity: 1;
+    transform: translate3d(
+        calc(var(--deal-dx, 0px) * 0.92),
+        calc(var(--deal-dy, -150px) - 56px),
+        0
+      )
+      scale(0.74)
+      rotate(var(--deal-tilt, 0deg));
+  }
+  56% {
+    opacity: 1;
+    transform: translate3d(
+        calc(var(--deal-dx, 0px) * 0.28),
+        calc(var(--deal-dy, -150px) * 0.34 - 16px),
+        0
+      )
+      scale(0.95)
+      rotate(calc(var(--deal-tilt, 0deg) * 0.4));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.kamus-card-dealing {
+  animation: kamusDealFromTop 660ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--deal-delay, 0ms);
+}
+
+/* Hover lift on dealt playing cards sitting on the table */
+.kamus-table-card {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease,
+    background-color 240ms ease;
+}
+
+.kamus-table-card:hover,
+.kamus-table-card:focus-visible {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 16px 32px var(--shell-bar-shadow),
+    0 6px 14px rgba(15, 35, 60, 0.08);
+}
+
+/* Empty slot left behind on the table when a card is picked up */
+.kamus-empty-slot {
+  background: rgba(255, 255, 255, 0.24);
+  border: 2px dashed var(--contra-border);
+  box-shadow: inset 0 4px 14px rgba(15, 35, 60, 0.06);
+}
+
+/* 4. 3D PLAYING-CARD PICK-UP & FLIP OVERLAY */
+.kamus-flip-scene {
+  perspective: 1500px;
+}
+
+.kamus-flip-carrier {
+  transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kamus-flip-carrier.is-returning {
+  transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kamus-flip-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kamus-flip-inner.is-returning {
+  transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kamus-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.kamus-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.kamus-flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kamus-cat-card,
+  .kamus-cat-grid:hover .kamus-cat-card:not(:hover):not(:focus-visible),
+  .kamus-cat-card:hover,
+  .kamus-deck-peek,
+  .kamus-deck-dealing,
+  .kamus-card-dealing,
+  .kamus-table-card,
+  .kamus-table-card:hover,
+  .kamus-flip-carrier,
+  .kamus-flip-inner {
+    animation: none !important;
+    transition: none !important;
+  }
+}

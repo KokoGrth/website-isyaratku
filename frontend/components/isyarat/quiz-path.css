@@ -1,0 +1,101 @@
+/* ==========================================================================
+   ISYARATKU QUIZ EDITORIAL LEARNING PATH
+   - Split locked-viewport layout on desktop (lg+):
+     Left: Independently scrollable 10-level Polaroid Learning Path
+     Right: Fixed Level Info panel (stays stationary while scrolling)
+   ========================================================================== */
+
+@keyframes quizNodePulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.62);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.62);
+    opacity: 0;
+  }
+}
+
+@keyframes quizInfoSwap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quiz-node-pulse {
+  animation: quizNodePulse 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.quiz-info-swap {
+  animation: quizInfoSwap 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.quiz-polaroid-card {
+  transform: rotate(var(--card-tilt, 0deg));
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    border-color 220ms ease;
+  box-shadow:
+    0 10px 24px rgba(15, 35, 60, 0.1),
+    0 2px 6px rgba(15, 35, 60, 0.06);
+}
+
+.quiz-polaroid-card:hover,
+.quiz-polaroid-card:focus-visible {
+  transform: rotate(0deg) translateY(-4px) scale(1.03);
+  box-shadow:
+    0 18px 34px var(--shell-bar-shadow),
+    0 6px 14px rgba(15, 35, 60, 0.1);
+}
+
+.quiz-polaroid-card.is-selected {
+  transform: rotate(0deg) translateY(-3px) scale(1.04);
+  box-shadow:
+    0 18px 36px var(--shell-bar-shadow),
+    0 4px 12px rgba(15, 35, 60, 0.12);
+}
+
+/* Subtle path-tinted scrollbar exclusively for the right Learning Path pane */
+.quiz-path-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.quiz-path-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.quiz-path-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.quiz-path-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.quiz-path-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--contra-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-node-pulse,
+  .quiz-info-swap,
+  .quiz-polaroid-card,
+  .quiz-polaroid-card:hover,
+  .quiz-polaroid-card.is-selected {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

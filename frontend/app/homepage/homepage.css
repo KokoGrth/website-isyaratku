@@ -1,0 +1,196 @@
+/* ==========================================================================
+   HOMEPAGE ENTRANCE CHOREOGRAPHY (First-Load Hero & 5-Card Showcase)
+   ========================================================================== */
+
+@keyframes heroMaskUp {
+  0% {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+@keyframes heroPillPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateX(-14px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.1) translateX(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+@keyframes heroArrowNudge {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroStarPop {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-55deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.16) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes heroStarFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) rotate(7deg) scale(1.05);
+  }
+}
+
+@keyframes heroSoftRise {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroCardCenterRise {
+  0% {
+    opacity: 0;
+    transform: translateY(56px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroCardFanLeft {
+  0% {
+    opacity: 0;
+    transform: translateY(48px) translateX(24px) rotate(-4deg) scale(0.91);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes heroCardFanRight {
+  0% {
+    opacity: 0;
+    transform: translateY(48px) translateX(-24px) rotate(4deg) scale(0.91);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+.animate-hero-mask-up {
+  animation: heroMaskUp 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-pill-pop {
+  animation: heroPillPop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-hero-arrow-nudge {
+  animation: heroArrowNudge 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-star-pop {
+  animation:
+    heroStarPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    heroStarFloat 5.5s ease-in-out 1.35s infinite;
+}
+
+.animate-hero-soft-rise {
+  animation: heroSoftRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-card-center {
+  animation: heroCardCenterRise 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-card-left {
+  animation: heroCardFanLeft 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-card-right {
+  animation: heroCardFanRight 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   3D COVERFLOW CAROUSEL (Interactive Hero Showcase)
+   ========================================================================== */
+
+.coverflow-stage {
+  perspective: 1200px;
+  perspective-origin: 50% 48%;
+  --cf-step-1: 150px;
+  --cf-step-2: 245px;
+}
+
+@media (min-width: 640px) {
+  .coverflow-stage {
+    --cf-step-1: 205px;
+    --cf-step-2: 345px;
+  }
+}
+
+@media (min-width: 768px) {
+  .coverflow-stage {
+    --cf-step-1: 248px;
+    --cf-step-2: 430px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .coverflow-stage {
+    --cf-step-1: 268px;
+    --cf-step-2: 468px;
+  }
+}
+
+.coverflow-card {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s ease,
+    filter 0.5s ease;
+}
+
+.coverflow-card-clip {
+  border-radius: inherit;
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: inset(0 round 27px);
+  -webkit-clip-path: inset(0 round 27px);
+  transform: translateZ(0);
+}
+
+.coverflow-card-dragging {
+  transition: opacity 0.3s ease;
+}

@@ -1,397 +1,567 @@
 "use client"
+
 import Link from "next/link"
-import { useState } from "react"
+import { useRef, useState } from "react"
+import {
+  IconArrowRight,
+  IconArrowUpRight,
+  IconMenu2,
+  IconX,
+} from "@tabler/icons-react"
+import {
+  ProgramBisindo2D,
+  ProgramKamus2D,
+} from "./HomepageIllustrations"
+import InteractiveHeroCarousel from "./InteractiveHeroCarousel"
+import "./homepage.css"
+
+type ProgramCard = {
+  id: string
+  titleTop: string
+  titleBottom: string
+  description: string
+  image?: string
+  Illustration?: React.ComponentType<{ className?: string }>
+  imageBg: string
+  alt: string
+  href: string
+  featured?: boolean
+}
+
+const PROGRAM_CARDS: ProgramCard[] = [
+  {
+    id: "bisindo",
+    titleTop: "Jalur",
+    titleBottom: "BISINDO",
+    description:
+      "Bahasa isyarat alami komunitas Tuli untuk komunikasi sehari-hari yang ekspresif.",
+    Illustration: ProgramBisindo2D,
+    imageBg: "bg-[#0D9488]",
+    alt: "Ilustrasi 2D Pembelajaran Jalur BISINDO",
+    href: "/BISINDO/beranda",
+  },
+  {
+    id: "sibi",
+    titleTop: "Jalur",
+    titleBottom: "SIBI",
+    description:
+      "Sistem isyarat resmi berstruktur Bahasa Indonesia untuk pendidikan dan formal.",
+    image: "/images/homepage/program-sibi-2d.jpg",
+    imageBg: "bg-[#34D399]",
+    alt: "Ilustrasi 2D Pembelajaran Jalur SIBI",
+    href: "/SIBI/beranda",
+    featured: true,
+  },
+  {
+    id: "kamus-quiz",
+    titleTop: "Kamus &",
+    titleBottom: "Quiz Seru",
+    description:
+      "Jelajahi 2.000+ kosakata isyarat, alfabet A–Z, dan uji pemahaman lewat kuis interaktif.",
+    Illustration: ProgramKamus2D,
+    imageBg: "bg-[#0D9488]",
+    alt: "Ilustrasi 2D Kamus Kosakata dan Kuis Isyarat",
+    href: "/pilihbahasa",
+  },
+]
 
 export default function HomePage() {
-  const [selectedOption, setSelectedOption] = useState("Halo")
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [heroHover, setHeroHover] = useState(false)
+  const heroBgRef = useRef<HTMLDivElement>(null)
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = heroBgRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+    el.style.setProperty("--mx", `${x}px`)
+    el.style.setProperty("--my", `${y}px`)
+  }
+
   return (
-    <div className="bg-linear-to-r from-teal-50 to-emerald-50 overflow-y-auto select-none">
-      {/* NAVBAR */}
-      <header className="sticky top-0 z-50 border-b border-gray-100 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center gap-2">
-            <img src="/IsyaratKu.png" alt="IsyaratKu Logo" className="w-8 h-8 object-contain"/>
-            <span className="font-bold text-teal-600 text-lg">IsyaratKu</span>
-          </div>
-
-          {/* Nav links */}
-          <nav className="hidden md:flex items-center gap-8 text-sm text-gray-600 font-medium">
-            <a href="#fitur" className="hover:text-gray-900">Fitur</a>
-            <a href="#tentang" className="hover:text-gray-900">Tentang</a>
-            <a href="#" className="hover:text-gray-900">Komunitas</a>
-          </nav>
-
-          {/* Buttons */}
-          <div className="flex items-center gap-3">
-            <Link
-              href="/loginpage"
-              className="px-5 py-2 rounded-full border border-teal-600 text-teal-600 text-sm font-semibold hover:bg-teal-50 transition"
+    <div
+      id="beranda"
+      className="relative min-h-screen overflow-x-clip bg-[#F6FAF9] text-gray-900 font-sans selection:bg-emerald-200 selection:text-gray-950"
+    >
+      {/* ══════════════════════════════════════════════════
+          NAVBAR (3-Zone Minimalist Header matching reference)
+          ══════════════════════════════════════════════════ */}
+      <header className="sticky top-0 z-50 bg-[#F6FAF9]/85 backdrop-blur-md">
+        <div className="max-w-[1120px] mx-auto px-6 md:px-10">
+          <div className="h-18 md:h-20 border-b border-teal-900/10 grid grid-cols-2 md:grid-cols-3 items-center">
+            {/* Left Nav Links */}
+            <nav
+              aria-label="Navigasi utama"
+              className="hidden md:flex items-center gap-7 text-sm font-medium text-gray-600"
             >
-              Sign In
-            </Link>
-            <Link
-              href="/loginpage?mode=register"
-              className="px-5 py-2 rounded-full bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 transition"
-            >
-              Log In
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-linear-to-brfrom-teal-50 via-white to-emerald-50">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14 grid lg:grid-cols-2 gap-12 items-center">
-
-          {/* Left column */}
-          <div>
-            {/* Headline */}
-            <h1 className="fade-in-left delay-0 text-[2.85rem] lg:text-[3.1rem] leading-[1.12] font-extrabold text-gray-900 mb-6">
-              Belajar Bahasa<br />
-              Isyarat dengan<br />
-              <span className="text-teal-600">Mudah</span> dan<br />
-              <span className="text-[#0284C7]">Menyenangkan</span>
-            </h1>
-
-            {/* Description */}
-            <p className="fade-in-left delay-1 text-gray-500 text-base leading-relaxed max-w-md mb-8">
-              Pilih jalur <span className="font-semibold text-gray-700">SIBI</span> atau <span className="font-semibold text-gray-700">BISINDO</span> dan mulai belajar melalui latihan interaktif. Tersedia untuk semua kalangan, gratis selamanya.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="fade-in-left delay-2 flex flex-wrap items-center gap-4 mb-8">
-              <Link
-                href="/pilihbahasa"
-                className="inline-flex items-center gap-1.5 px-6 py-3.5 rounded-xl bg-teal-600 text-white font-semibold text-sm shadow-md shadow-teal-200 hover:bg-teal-700 transition hover:scale-105 duration-200 active:scale-95"
+              <a
+                href="#beranda"
+                className="hover:text-teal-600 transition-colors"
               >
-                Mulai Belajar
-                <span>›</span>
+                Beranda
+              </a>
+              <a
+                href="#program"
+                className="hover:text-teal-600 transition-colors"
+              >
+                Program
+              </a>
+              <a
+                href="#tentang"
+                className="hover:text-teal-600 transition-colors"
+              >
+                Tentang
+              </a>
+            </nav>
+
+            {/* Center Brand */}
+            <div className="flex items-center justify-start md:justify-center">
+              <Link
+                href="/homepage"
+                className="inline-flex items-center gap-2 group"
+              >
+                <img
+                  src="/IsyaratKu.png"
+                  alt="IsyaratKu Logo"
+                  className="w-7 h-7 object-contain transition-transform duration-200 group-hover:scale-105"
+                />
+                <span className="font-semibold text-lg tracking-tight text-gray-950">
+                  IsyaratKu
+                </span>
               </Link>
             </div>
 
-            {/* Social proof */}
-            <div className="fade-in-left delay-3 flex items-center gap-3">
-              <div className="flex -space-x-2">
-                <div className="w-8 h-8 rounded-full bg-indigo-500 border-2 border-white flex items-center justify-center text-white text-xs font-bold">A</div>
-                <div className="w-8 h-8 rounded-full bg-blue-400 border-2 border-white flex items-center justify-center text-white text-xs font-bold">B</div>
-                <div className="w-8 h-8 rounded-full bg-amber-400 border-2 border-white flex items-center justify-center text-white text-xs font-bold">C</div>
-                <div className="w-8 h-8 rounded-full bg-pink-400 border-2 border-white flex items-center justify-center text-white text-xs font-bold">D</div>
-                <div className="w-8 h-8 rounded-full bg-emerald-400 border-2 border-white flex items-center justify-center text-white text-xs font-bold">E</div>
-              </div>
-              <span className="text-sm font-semibold text-gray-700">50.000+ pelajar bergabung</span>
+            {/* Right Actions */}
+            <div className="flex items-center justify-end gap-4 sm:gap-5">
+              <Link
+                href="/loginpage"
+                className="hidden sm:inline-block text-sm font-medium text-gray-600 hover:text-teal-600 transition-colors"
+              >
+                Masuk
+              </Link>
+              <Link
+                href="/loginpage?mode=register"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-emerald-400 bg-white px-4 py-1.5 text-sm font-semibold text-gray-900 hover:bg-emerald-400 hover:text-gray-950 transition-all duration-200"
+              >
+                <span>Daftar</span>
+                <IconArrowUpRight size={15} stroke={2.4} />
+              </Link>
+
+              {/* Mobile Menu Trigger */}
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
+                className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 transition"
+              >
+                {mobileMenuOpen ? <IconX size={19} /> : <IconMenu2 size={19} />}
+              </button>
             </div>
-          </div>
-
-          {/* Right column: app preview card */}
-          <div className="animate-fade-in relative flex justify-center lg:justify-end">
-
-            {/* Streak badge */}
-            <div className="animate-float-badge-streak absolute -top-6 right-8 lg:right-8 bg-white rounded-2xl shadow-lg px-4 py-2.5 z-20 flex items-center gap-2">
-              <span className="text-xl">🔥</span>
-              <div className="leading-tight">
-                <p className="text-xs font-bold text-gray-800">7 Hari</p>
-                <p className="text-[11px] text-gray-400">Streak!</p>
-              </div>
-              <span className="ml-1 bg-indigo-100 text-teal-600 text-[10px] font-bold px-1.5 py-0.5 rounded">+10 XP</span>
-            </div>
-
-            {/* Main card */}
-            <div className="animate-float-card bg-white rounded-3xl shadow-xl shadow-gray-200/70 w-full max-w-md p-6 relative z-10">
-
-              {/* Lesson header */}
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-full bg-teal-600 flex items-center justify-center text-white text-lg">
-                  👋
-                </div>
-                <div>
-                  <p className="font-bold text-gray-900 text-sm">Pelajaran: Salam</p>
-                  <p className="text-xs text-gray-400">SIBI · Modul 1</p>
-                </div>
-              </div>
-
-              {/* Gesture preview box */}
-              <div className="bg-gray-50 rounded-2xl py-9 px-6 text-center mb-5">
-                <div className="text-6xl mb-3">🤟</div>
-                <p className="font-bold text-gray-900 text-base mb-1">Halo</p>
-                <p className="text-xs text-gray-400">Isyarat untuk menyapa</p>
-              </div>
-
-              {/* Question */}
-              <p className="text-sm font-semibold text-gray-700 mb-3">Apa arti dari isyarat ini?</p>
-
-              {/* Options */}
-              <div className="grid grid-cols-2 gap-3 mb-5">
-                <button
-                  onClick={() => setSelectedOption("Halo")}
-                  className={`text-sm font-semibold rounded-xl py-3 transition ${
-                    selectedOption === "Halo"
-                      ? "border-2 border-emerald-400 bg-emerald-50 text-emerald-700"
-                      : "border border-gray-200 text-gray-600 font-medium hover:border-gray-300"
-                  }`}
-                >
-                  Halo
-                </button>
-
-                <button
-                  onClick={() => setSelectedOption("Terima Kasih")}
-                  className={`text-sm font-semibold rounded-xl py-3 transition ${
-                    selectedOption === "Terima Kasih"
-                      ? "border-2 border-emerald-400 bg-emerald-50 text-emerald-700"
-                      : "border border-gray-200 text-gray-600 font-medium hover:border-gray-300"
-                  }`}
-                >
-                  Terima Kasih
-                </button>
-
-                <button
-                  onClick={() => setSelectedOption("Selamat Pagi")}
-                  className={`text-sm font-semibold rounded-xl py-3 transition ${
-                    selectedOption === "Selamat Pagi"
-                      ? "border-2 border-emerald-400 bg-emerald-50 text-emerald-700"
-                      : "border border-gray-200 text-gray-600 font-medium hover:border-gray-300"
-                  }`}
-                >
-                  Selamat Pagi
-                </button>
-
-                <button
-                  onClick={() => setSelectedOption("Maaf")}
-                  className={`text-sm font-semibold rounded-xl py-3 transition ${
-                    selectedOption === "Maaf"
-                      ? "border-2 border-emerald-400 bg-emerald-50 text-emerald-700"
-                      : "border border-gray-200 text-gray-600 font-medium hover:border-gray-300"
-                  }`}
-                >
-                  Maaf
-                </button>
-              </div>
-
-              {/* Progress bar */}
-              <div className="flex items-center gap-3">
-                <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-                  <div className="h-full w-3/5 bg-teal-600 rounded-full"></div>
-                </div>
-                <span className="text-xs font-semibold text-gray-400">3/5</span>
-              </div>
-            </div>
-
-            {/* Level badge */}
-            <div className="animate-float-badge-streak absolute -bottom-7 -left-4 lg:left-28 bg-white rounded-2xl shadow-lg px-4 py-2.5 z-20 flex items-center gap-2">
-              <span className="text-xl">⭐</span>
-              <div className="leading-tight">
-                <p className="text-xs font-bold text-gray-800">Level 5</p>
-                <p className="text-[11px] text-amber-500 font-medium">1.240 XP</p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* STATS BAR */}
-      <section className="border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-10 grid grid-cols-3 text-center divide-x divide-gray-100">
-          <div>
-            <p className="text-3xl font-extrabold text-indigo-600">500+</p>
-            <p className="text-sm text-gray-500 mt-1">Total Pelajaran</p>
-          </div>
-          <div>
-            <p className="text-3xl font-extrabold text-emerald-500">50.000+</p>
-            <p className="text-sm text-gray-500 mt-1">Pelajar Aktif</p>
-          </div>
-          <div>
-            <p className="text-3xl font-extrabold text-orange-500">2.000+</p>
-            <p className="text-sm text-gray-500 mt-1">Kosakata</p>
           </div>
         </div>
-      </section>
 
-      {/* FEATURES */}
-      <section className="bg-linear-to-br from-emerald-50 via-white to-teal-50 py-20 scroll-mt-13" id="fitur">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="text-center max-w-xl mx-auto mb-14">
-            <h2 className="text-3xl font-extrabold text-gray-900 mb-3">
-              Semua yang kamu butuhkan untuk belajar
+        {/* Mobile Dropdown */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-b border-gray-200 bg-white px-6 py-4 space-y-3 animate-fade-slide-in">
+            <div className="flex flex-col gap-2.5 text-sm font-medium text-gray-700">
+              <a
+                href="#beranda"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 hover:text-teal-600"
+              >
+                Beranda
+              </a>
+              <a
+                href="#program"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 hover:text-teal-600"
+              >
+                Program
+              </a>
+              <a
+                href="#tentang"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 hover:text-teal-600"
+              >
+                Tentang
+              </a>
+            </div>
+            <div className="pt-3 border-t border-gray-100 flex items-center gap-3">
+              <Link
+                href="/loginpage"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex-1 text-center py-2.5 rounded-full border border-gray-200 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition"
+              >
+                Masuk
+              </Link>
+              <Link
+                href="/loginpage?mode=register"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex-1 inline-flex items-center justify-center gap-1 py-2.5 rounded-full bg-emerald-400 text-sm font-bold text-gray-950 hover:bg-emerald-500 transition"
+              >
+                <span>Daftar</span>
+                <IconArrowUpRight size={15} stroke={2.4} />
+              </Link>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* ══════════════════════════════════════════════════
+          HERO SECTION (Full-bleed Interactive Dot Grid + Ambient Glows)
+          ══════════════════════════════════════════════════ */}
+      <main>
+        <section
+          onMouseMove={handleHeroMouseMove}
+          onMouseEnter={() => setHeroHover(true)}
+          onMouseLeave={() => setHeroHover(false)}
+          className="relative pt-14 pb-12 md:pt-20 md:pb-16"
+        >
+          {/* Option A Interactive Background Layer */}
+          <div
+            ref={heroBgRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            {/* Subtle Dot Grid with Radial Edge Fade */}
+            <div className="absolute inset-0 hero-dot-grid" />
+
+            {/* Interactive Dot Highlight Following Cursor */}
+            <div
+              className={`absolute inset-0 hero-dot-grid-spotlight transition-opacity duration-500 ${
+                heroHover ? "opacity-100" : "opacity-0"
+              }`}
+            />
+
+            {/* Soft Ambient Teal/Emerald/Sky Radial Glows */}
+            <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-radial from-emerald-200/35 via-teal-100/20 to-transparent blur-3xl" />
+            <div className="absolute top-[46%] left-[18%] w-[420px] h-[320px] rounded-full bg-teal-200/25 blur-3xl" />
+            <div className="absolute top-[42%] right-[16%] w-[380px] h-[300px] rounded-full bg-sky-200/25 blur-3xl" />
+
+            {/* Interactive Cursor-Following Soft Spotlight */}
+            <div
+              className={`absolute inset-0 transition-opacity duration-500 ${
+                heroHover ? "opacity-100" : "opacity-0"
+              }`}
+              style={{
+                background:
+                  "radial-gradient(420px circle at var(--mx, 50%) var(--my, 35%), rgba(52, 211, 153, 0.14), rgba(13, 148, 136, 0.06) 45%, transparent 72%)",
+              }}
+            />
+          </div>
+
+          <div className="relative z-10 max-w-[1120px] mx-auto px-6 md:px-10">
+          {/* Display Headline + Decorative Stars */}
+          <div className="relative max-w-3xl mx-auto text-center">
+            {/* Top-Right 4-Point Sparkle */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute -top-5 right-2 md:-top-7 md:right-8 text-emerald-400 pointer-events-none animate-hero-star-pop"
+              style={{ animationDelay: "0.58s, 1.35s" }}
+            >
+              <SparkleAccent className="w-14 h-14 md:w-18 md:h-18" />
+            </div>
+
+            {/* Bottom-Left 8-Point Asterisk */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute bottom-1 left-2 md:bottom-2 md:left-6 text-emerald-400 pointer-events-none animate-hero-star-pop"
+              style={{ animationDelay: "0.66s, 1.75s" }}
+            >
+              <AsteriskAccent className="w-8 h-8 md:w-10 md:h-10" />
+            </div>
+
+            <h1 className="text-[2.5rem] sm:text-[3.5rem] md:text-[4.15rem] font-semibold tracking-[-0.025em] leading-[1.14] text-gray-950">
+              {/* Line 1 Masked Slide-Up */}
+              <span className="block overflow-hidden py-1 -my-1">
+                <span
+                  className="block animate-hero-mask-up"
+                  style={{ animationDelay: "0.15s" }}
+                >
+                  Belajar Bahasa
+                </span>
+              </span>
+
+              {/* Line 2 Masked Slide-Up + Elastic Inline Arrow Pill */}
+              <span className="block overflow-hidden py-1.5 -my-1">
+                <span className="flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5 my-1">
+                  <span
+                    className="inline-block animate-hero-mask-up"
+                    style={{ animationDelay: "0.28s" }}
+                  >
+                    Isyarat
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex items-center justify-center h-9 sm:h-11 md:h-12 w-15 sm:w-19 md:w-22 rounded-full bg-emerald-400 text-gray-950 shadow-sm shadow-emerald-400/30 animate-hero-pill-pop"
+                    style={{ animationDelay: "0.45s" }}
+                  >
+                    <IconArrowRight
+                      className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 animate-hero-arrow-nudge"
+                      style={{ animationDelay: "0.60s" }}
+                      stroke={2.5}
+                    />
+                  </span>
+                  <span
+                    className="inline-block animate-hero-mask-up"
+                    style={{ animationDelay: "0.34s" }}
+                  >
+                    Secara
+                  </span>
+                </span>
+              </span>
+
+              {/* Line 3 Masked Slide-Up */}
+              <span className="block overflow-hidden py-1 -my-1">
+                <span
+                  className="block animate-hero-mask-up"
+                  style={{ animationDelay: "0.40s" }}
+                >
+                  Mudah &amp; Seru
+                </span>
+              </span>
+            </h1>
+          </div>
+
+          {/* Stats (Left) & Split Pill CTA (Right) */}
+          <div className="mt-10 md:mt-14 flex flex-col sm:flex-row items-center justify-between gap-6">
+            {/* Compact Stats Block */}
+            <div
+              className="text-center sm:text-left animate-hero-soft-rise"
+              style={{ animationDelay: "0.52s" }}
+            >
+              <p className="text-xs font-medium text-gray-500 mb-1">
+                Lebih dari
+              </p>
+              <p className="text-sm md:text-[15px] font-bold tracking-tight text-gray-950 leading-snug">
+                50K+ PELAJAR AKTIF
+              </p>
+              <p className="text-sm md:text-[15px] font-bold tracking-tight text-gray-950 leading-snug">
+                2K+ KOSAKATA ISYARAT
+              </p>
+            </div>
+
+            {/* Split Pill CTA -> Pilih Bahasa */}
+            <div
+              className="animate-hero-soft-rise"
+              style={{ animationDelay: "0.60s" }}
+            >
+              <Link
+                href="/pilihbahasa"
+                className="group inline-flex items-center gap-2 focus:outline-none"
+              >
+                <span className="px-6 py-2.5 rounded-full border-2 border-emerald-400 bg-white text-gray-950 text-sm md:text-base font-semibold tracking-tight transition-colors duration-200 group-hover:bg-emerald-50">
+                  Mulai Belajar
+                </span>
+                <span className="w-11 h-11 rounded-full bg-emerald-400 text-gray-950 flex items-center justify-center shadow-sm shadow-emerald-400/30 transition-all duration-300 group-hover:scale-105 group-hover:bg-teal-600 group-hover:text-white">
+                  <IconArrowUpRight
+                    size={21}
+                    stroke={2.5}
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </span>
+              </Link>
+            </div>
+          </div>
+
+          {/* 5-Card Interactive 3D Coverflow Showcase (Colored InkDex Doodles) */}
+          <InteractiveHeroCarousel />
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════════
+            MAIN ROUNDED FRAME: PROGRAM KAMI + QUOTE VISI
+            ══════════════════════════════════════════════════ */}
+        <div className="relative max-w-[1120px] mx-auto px-6 md:px-10">
+          {/* Gentle ambient backdrop behind the elevated white card */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-[82%] h-48 rounded-full bg-teal-200/20 blur-3xl"
+          />
+          <section
+            id="program"
+            className="relative z-10 scroll-mt-24 mt-6 md:mt-10 rounded-[32px] md:rounded-[40px] border border-teal-900/10 bg-white px-6 py-10 sm:px-10 sm:py-12 md:px-14 md:py-16 shadow-[0_12px_40px_rgba(13,148,136,0.06)]"
+          >
+          {/* Section Header Row */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
+            <h2 className="text-3xl sm:text-[2.25rem] font-semibold tracking-[-0.02em] text-gray-950">
+              Program Kami
             </h2>
-            <p className="text-gray-500 text-sm">
-              Fitur lengkap dirancang khusus untuk pengalaman belajar isyarat terbaik
+            <p className="text-sm sm:text-[15px] text-gray-500 max-w-sm leading-relaxed">
+              Berikut pilihan jalur dan fitur belajar yang siap menemanimu
+              menguasai bahasa isyarat Indonesia.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md transition hover:scale-105 duration-200">
-              <div className="w-11 h-11 rounded-xl bg-indigo-100 flex items-center justify-center text-xl mb-4">📖</div>
-              <h3 className="font-bold text-gray-900 mb-2">Materi</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">Kurikulum terstruktur dari dasar hingga mahir untuk SIBI & BISINDO</p>
-            </div>
+          {/* 3 Equal Program Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PROGRAM_CARDS.map((program) => {
+              const isFeatured = Boolean(program.featured)
 
-            <div className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md transition hover:scale-105 duration-200">
-              <div className="w-11 h-11 rounded-xl bg-emerald-100 flex items-center justify-center text-xl mb-4">🎮</div>
-              <h3 className="font-bold text-gray-900 mb-2">Quiz</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">Latihan seru dengan berbagai tipe soal dan feedback langsung</p>
-            </div>
+              return (
+                <Link
+                  key={program.id}
+                  href={program.href}
+                  className={`group flex flex-col justify-between rounded-[28px] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1.5 ${
+                    isFeatured
+                      ? "bg-teal-700 text-white shadow-xl shadow-teal-700/20 hover:shadow-2xl hover:shadow-teal-700/25"
+                      : "bg-white text-gray-950 border-2 border-gray-900 hover:shadow-xl hover:shadow-gray-900/10"
+                  }`}
+                >
+                  <div>
+                    {/* Title + Corner Arrow Button */}
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-2xl font-semibold tracking-[-0.02em] leading-[1.2]">
+                        <span className="block">{program.titleTop}</span>
+                        <span className="block">{program.titleBottom}</span>
+                      </h3>
+                      <span
+                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 ${
+                          isFeatured
+                            ? "bg-emerald-400 text-gray-950"
+                            : "bg-teal-600 text-white"
+                        }`}
+                      >
+                        <IconArrowUpRight
+                          size={19}
+                          stroke={2.5}
+                          className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                      </span>
+                    </div>
 
-            <div className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md transition hover:scale-105 duration-200">
-              <div className="w-11 h-11 rounded-xl bg-amber-100 flex items-center justify-center text-xl mb-4">📔</div>
-              <h3 className="font-bold text-gray-900 mb-2">Kamus Isyarat</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">Ribuan kosakata dengan video demonstrasi berkualitas tinggi</p>
-            </div>
+                    {/* Card Description */}
+                    <p
+                      className={`mt-3.5 mb-6 text-xs sm:text-[13.5px] leading-relaxed ${
+                        isFeatured ? "text-white/95" : "text-gray-500"
+                      }`}
+                    >
+                      {program.description}
+                    </p>
+                  </div>
 
-            <div className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md transition hover:scale-105 duration-200">
-              <p className="w-11 h-11 rounded-xl bg-rose-100 flex items-center justify-center text-2xl mb-4 text-black"> a </p>
-              <h3 className="font-bold text-gray-900 mb-2">Alfabet & Angka</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">Pelajari alfabet dan angka dalam isyarat</p>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md transition hover:scale-105 duration-200">
-              <div className="w-11 h-11 rounded-xl bg-purple-100 flex items-center justify-center text-xl mb-4">🏆</div>
-              <h3 className="font-bold text-gray-900 mb-2">Pencapaian</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">Raih achievement dan pamerkan pencapaianmu kepada dunia</p>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-md transition hover:scale-105 duration-200">
-              <div className="w-11 h-11 rounded-xl bg-cyan-100 flex items-center justify-center text-xl mb-4">📊</div>
-              <h3 className="font-bold text-gray-900 mb-2">Lacak Progres</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">Pantau perkembanganmu dengan grafik dan analitik lengkap</p>
-            </div>
+                  {/* Bottom Rounded 2D Illustration Box */}
+                  <div
+                    className={`mt-auto w-full aspect-[16/10] rounded-[20px] overflow-hidden ${program.imageBg}`}
+                  >
+                    {program.Illustration ? (
+                      <program.Illustration className="w-full h-full transition-transform duration-500 group-hover:scale-105" />
+                    ) : (
+                      <img
+                        src={program.image}
+                        alt={program.alt}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                  </div>
+                </Link>
+              )
+            })}
           </div>
-        </div>
-      </section>
 
-{/* TENTANG KAMI */}
-      <section className="bg-linear-to-br from-emerald-50 via-white to-teal-50 bg-white py-20 scroll-mt-13" id="tentang">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          
-          {/* Bagian Atas: Deskripsi & Visi */}
-          <div className="grid lg:grid-cols-2 gap-12 items-center mb-24">
-            
-            {/* Kolom Kiri: Teks */}
-            <div>
-              <p className="text-teal-600 font-bold text-xs tracking-widest uppercase mb-3">
-                Tentang Kami
-              </p>
-              <h2 className="text-3xl lg:text-4xl font-extrabold text-gray-900 mb-6 leading-tight">
-                Mengenal Lebih Dekat IsyaratKu
-              </h2>
-              <p className="text-gray-500 text-md leading-relaxed mb-8 text-justify">
-                IsyaratKu lahir dari keinginan mendalam untuk meruntuhkan batasan komunikasi yang seringkali memisahkan kita. Kami berdedikasi penuh untuk menciptakan ekosistem pembelajaran yang inklusif, di mana setiap individu memiliki kesempatan yang sama untuk memahami dan dipahami. Melalui inovasi teknologi dan kurikulum yang adaptif, kami terus berupaya menjadikan bahasa isyarat sebagai jembatan empati yang menghubungkan teman tuli dan teman dengar di seluruh penjuru Indonesia.
+          {/* ── Quote & Vision Block (Inside the same frame, matching reference) ── */}
+          <div
+            id="tentang"
+            className="scroll-mt-28 relative mt-14 md:mt-20 pt-2 pb-2 text-center"
+          >
+            {/* Left 8-Point Asterisk */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute left-2 md:left-8 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none"
+            >
+              <AsteriskAccent className="w-10 h-10 md:w-12 md:h-12" />
+            </div>
+
+            {/* Right 4-Point Sparkle */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute right-2 md:right-8 top-1/2 -translate-y-1/2 text-emerald-400 pointer-events-none"
+            >
+              <SparkleAccent className="w-12 h-12 md:w-14 md:h-14" />
+            </div>
+
+            <blockquote className="max-w-xl mx-auto">
+              <p className="text-2xl sm:text-3xl md:text-[2.1rem] font-semibold tracking-[-0.02em] text-gray-950 leading-[1.38]">
+                Terus{" "}
+                <span className="inline-block rounded-full border-2 border-emerald-400 px-4 py-0.5 mx-0.5 align-baseline">
+                  berisyarat
+                </span>{" "}
+                hingga
+                <br className="hidden sm:inline" /> semua saling{" "}
+                <span className="text-teal-600">memahami</span>
               </p>
 
-              {/* Kotak Visi */}
-              <div className="bg-white border-l-4 border-teal-600 p-6 rounded-r-2xl shadow-md shadow-gray-400">
-                <p className="text-teal-700 text-xs font-bold tracking-widest uppercase mb-2">
-                  Visi
+              <footer className="mt-6">
+                <p className="text-sm font-medium italic text-gray-800">
+                  Bima Cetta Indratma &amp; Koko Anugrah Pratama
                 </p>
-                <p className="text-gray-900 font-bold text-lg italic leading-relaxed">
-                  "Menjadi platform belajar bahasa isyarat Indonesia yang nyaman dan seru untuk semua."
+                <p className="text-xs text-gray-500 mt-1">
+                  Tim Pengembang IsyaratKu
                 </p>
-              </div>
-            </div>
-
-            {/* Kolom Kanan: Gambar Overlapping (Placeholder) */}
-            <div className="relative h-87.5 lg:h-100 flex justify-center items-center mt-10 lg:mt-0">
-              {/* Gambar Belakang Atas */}
-              <div className="absolute top-0 right-0 lg:right-4 w-3/4 h-56 lg:h-64 bg-gray-100 rounded-2xl shadow-lg border-4 border-white flex items-center justify-center overflow-hidden z-10">
-                <img src="/laptup.png" className="w-full h-full object-cover" />
-              </div>
-              {/* Gambar Depan Bawah */}
-              <div className="absolute bottom-0 left-0 lg:left-4 w-3/4 h-56 lg:h-64 bg-gray-100 rounded-2xl shadow-xl border-4 border-white flex items-center justify-center overflow-hidden z-20">
-              <img src="/hijau.png" alt="Backgroundku" className="w-full h-full object-cover" />
-              </div>
-            </div>
+              </footer>
+            </blockquote>
           </div>
-
-          {/* Bagian Bawah: Tim Pengembang */}
-          <div className="text-center">
-            <h3 className="text-2xl font-extrabold text-gray-900 mb-10">
-              Tim Pengembang
-            </h3>
-            
-            <div className="flex flex-wrap justify-center gap-28">
-              {/* Card Bima */}
-              <div className="bg-white rounded-4xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-3 border-red-100 py-10 px-16 flex flex-col items-center hover:-translate-y-1 transition duration-300 w-full sm:w-80">
-                <div className="w-35 h-35 bg-gray-200 rounded-full mb-20 flex items-center justify-center overflow-hidden border-4 border-red-300 shadow-2 shadow-red-100">
-                  <img src="/mario.png"/>
-                </div>
-                <h4 className="font-bold text-gray-900 text-2xl mb-1">Bima Cetta Indratma</h4>
-                <p className="text-lg text-gray-500 mb-6">Full-stack Developer</p>
-                <div className="flex items-center gap-4 text-teal-600 text-lg">
-                  <a href="#" className="hover:text-teal-800 transition">🔗</a>
-                  <a href="#" className="hover:text-teal-800 transition">✉️</a>
-                </div>
-              </div>
-
-              {/* Card Koko */}
-              <div className="bg-white rounded-4xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-3 border-green-100 py-10 px-16 flex flex-col items-center hover:-translate-y-1 transition duration-300 w-full sm:w-80">
-                <div className="w-35 h-35 bg-gray-200 rounded-full mb-20 flex items-center justify-center overflow-hidden border-4 border-green-300 shadow-2 shadow-green-100">
-                  <img src="/luigi.png"/>
-                </div>
-                <div className="gap-4">
-                  <h4 className="font-bold text-gray-900 text-2xl mb-1">Koko Anugrah Pratama</h4>
-                <p className="text-lg text-gray-500 mb-6">Full-stack Developer</p>
-                </div>
-                <div className="flex items-center gap-4 text-teal-600 text-lg">
-                  <a href="#" className="hover:text-teal-800 transition">🔗</a>
-                  <a href="#" className="hover:text-teal-800 transition">✉️</a>
-                </div>
-              </div>
-            </div>
-          </div>
+          </section>
         </div>
-      </section>
+      </main>
 
-      {/* FOOTER */}
-      <footer className="bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
-            <div className="col-span-2 lg:col-span-1">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-7 h-7 rounded-lg bg-teal-600 flex items-center justify-center text-white text-sm">🤟</div>
-                <span className="font-bold text-gray-900">IsyaratKu</span>
-              </div>
-              <p className="text-sm text-gray-500 leading-relaxed max-w-xs">
-                Platform belajar bahasa isyarat Indonesia yang inklusif dan interaktif.
-              </p>
-            </div>
-
-            <div>
-              <p className="text-xs font-bold text-gray-900 uppercase tracking-wide mb-4">Platform</p>
-              <ul className="space-y-3 text-sm text-gray-500">
-                <li><a href="#" className="hover:text-indigo-600">Harga</a></li>
-                <li><a href="#" className="hover:text-indigo-600">Blog</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-xs font-bold text-gray-900 uppercase tracking-wide mb-4">Dukungan</p>
-              <ul className="space-y-3 text-sm text-gray-500">
-                <li><a href="#" className="hover:text-indigo-600">FAQ</a></li>
-                <li><a href="#" className="hover:text-indigo-600">Kontak</a></li>
-                <li><a href="#" className="hover:text-indigo-600">Komunitas</a></li>
-                <li><a href="#" className="hover:text-indigo-600">Panduan</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-xs font-bold text-gray-900 uppercase tracking-wide mb-4">Legal</p>
-              <ul className="space-y-3 text-sm text-gray-500">
-                <li><a href="#" className="hover:text-indigo-600">Privasi</a></li>
-                <li><a href="#" className="hover:text-indigo-600">Syarat & Ketentuan</a></li>
-                <li><a href="#" className="hover:text-indigo-600">Aksesibilitas</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-gray-100 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p className="text-xs text-gray-400">© 2026 IsyaratKu. Hak Cipta Dilindungi.</p>
-            <div className="flex items-center gap-1.5 text-xs text-gray-400">
-              <span>🌐</span>
-              <span>Bahasa Indonesia</span>
-            </div>
-          </div>
+      {/* ══════════════════════════════════════════════════
+          MINIMALIST FOOTER (Matching reference bottom bar)
+          ══════════════════════════════════════════════════ */}
+      <footer className="max-w-[1120px] mx-auto px-6 md:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-gray-500">
+        <p>Copyright © 2026 IsyaratKu</p>
+        <div className="flex items-center gap-2 font-medium text-gray-600">
+          <span>IsyaratKu</span>
+          <span className="text-teal-600">•</span>
+          <span>2026</span>
         </div>
       </footer>
     </div>
+  )
+}
+
+/* ══════════════════════════════════════════════════
+   DECORATIVE ACCENT SVGS (Matching reference geometry)
+   ══════════════════════════════════════════════════ */
+
+function SparkleAccent({ className = "w-12 h-12" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 80 80"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+    >
+      {/* Main 4-point star */}
+      <path
+        d="M36 6C37.5 26 44 32.5 64 34C44 35.5 37.5 42 36 62C34.5 42 28 35.5 8 34C28 32.5 34.5 26 36 6Z"
+        fill="currentColor"
+      />
+      {/* Small companion sparkle */}
+      <path
+        d="M65 10C65.6 15.2 67.8 17.4 73 18C67.8 18.6 65.6 20.8 65 26C64.4 20.8 62.2 18.6 57 18C62.2 17.4 64.4 15.2 65 10Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+function AsteriskAccent({ className = "w-10 h-10" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+    >
+      <path
+        d="M24 4V44M4 24H44M9.86 9.86L38.14 38.14M38.14 9.86L9.86 38.14"
+        stroke="currentColor"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+      />
+    </svg>
   )
 }
